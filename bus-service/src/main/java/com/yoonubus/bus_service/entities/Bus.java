@@ -4,14 +4,16 @@ import com.yoonubus.bus_service.enums.EtatBus;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.io.Serializable;
 import java.util.List;
 
 @Entity
 @Table(name = "bus")
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor @AllArgsConstructor
-@Builder
-public class Bus {
+//@Builder
+public class Bus implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,8 +26,8 @@ public class Bus {
     private String numeroBus;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private EtatBus etat;
+    @Column(nullable = false)
+    private EtatBus etat = EtatBus.EN_SERVICE;
 
     @Column(length = 100)
     private String positionGps;

@@ -6,7 +6,7 @@ import com.yoonubus.bus_service.entities.Affectation;
 import com.yoonubus.bus_service.entities.Bus;
 import org.mapstruct.Mapper;
 
-@Mapper(componentModel = "spring")
+@Mapper
 public interface BusMapper {
     BusDto toResponseDto(Bus bus);
     Bus toBus(BusDto busDto);

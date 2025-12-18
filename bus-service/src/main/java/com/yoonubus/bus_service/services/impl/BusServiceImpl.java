@@ -20,7 +20,13 @@ public class BusServiceImpl implements BusService {
 
     @Override
     public BusDto create(BusDto dto) {
-        Bus bus = busMapper.toBus(dto);
+//        Bus bus = busMapper.toBus(dto);
+        Bus bus = new Bus();
+        bus.setImmatriculation( dto.getImmatriculation() );
+        bus.setNumeroBus( dto.getNumeroBus() );
+        bus.setEtat( dto.getEtat() );
+        bus.setPositionGps( dto.getPositionGps() );
+
         return busMapper.toResponseDto(busRepository.save(bus));
     }
 
