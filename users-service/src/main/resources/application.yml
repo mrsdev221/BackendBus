@@ -1,0 +1,39 @@
+server:
+  port: 1902
+  servlet:
+    context-path: /users-service
+
+spring:
+  application:
+    name: users-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/yoonubus_users
+    username: postgres
+    password: lucifer
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:1900/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    org.springframework.security: INFO
+
+jwt:
+  secret: 12345678901234567890123456789012
+  expiration: 86400000   # 24h
